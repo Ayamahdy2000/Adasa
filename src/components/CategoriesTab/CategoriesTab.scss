@@ -1,0 +1,23 @@
+@use "../../styles/abstract/fonts" as fonts;
+@use "../../styles/abstract/variables" as variables;
+.categories {
+  display: flex;
+
+  a {
+    border: 1px solid variables.$border-color;
+    border-radius: 12px;
+    background: variables.$card-bg;
+    color: variables.$text-secondary;
+    padding: 8px 16px;
+    font-family: fonts.$RegularFont;
+    font-size: 14px;
+    &.active {
+      background: linear-gradient(
+        to right,
+        oklch(0.705 0.213 47.604) 0%,
+        oklch(0.646 0.222 41.116) 100%
+      );
+      color: variables.$text-primary;
+    }
+  }
+}

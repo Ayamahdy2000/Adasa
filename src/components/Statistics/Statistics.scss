@@ -1,0 +1,35 @@
+@use "../../styles/abstract/fonts" as fonts;
+@use "../../styles/abstract/variables" as variables;
+.Statistics-card {
+  transition: transform 0.3s ease;
+  background-color: variables.$card-bg;
+  border: 1px solid variables.$border-color;
+  border-radius: 24px;
+  &:hover {
+    transform: scale(1.05);
+  }
+  i {
+    margin-bottom: 4px;
+    &::before {
+      font-size: 24px;
+      color: variables.$primary-color;
+    }
+  }
+  .Statistics-card__num {
+    background: linear-gradient(
+      135deg,
+      variables.$primary-color,
+      variables.$secondary-color
+    );
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-size: 30px;
+    font-family: fonts.$RegularFont;
+  }
+  .Statistics-card__label{
+    font-family: fonts.$RegularFont;
+    font-size: 14px;
+    color: variables.$text-secondary;
+  }
+}

@@ -1,0 +1,74 @@
+@use "../../styles/abstract/fonts" as fonts;
+@use "../../styles/abstract/variables" as variables;
+.category-card {
+  background: variables.$card-bg;
+  border: 1px solid variables.$border-color;
+  padding: 24px;
+  border-radius: 16px;
+  position: relative;
+  transition: all 0.3s ease;
+  &:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(
+      to right bottom,
+      oklch(0.705 0.213 47.604) 0%,
+      oklch(0.795 0.184 86.047) 100%
+    );
+    &::after {
+      font-family: "icomoon";
+      content: "\e90d";
+      position: absolute;
+      top: 48px;
+      left: 48px;
+      background-color: rgba($color: #fff, $alpha: 0.1);
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #fff;
+    }
+    .category-card__icon-box {
+      background-color: rgba($color: #fff, $alpha: 0.1);
+      
+      i {
+        &::before {
+          color: #fff;
+        }
+      }
+    }
+  }
+  .category-card__icon-box {
+    background: rgba($color: variables.$primary-color, $alpha: 0.1);
+    border: 1px solid rgba($color: variables.$primary-color, $alpha: 0.3);
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    transition: all 0.3s ease;
+    i {
+      &::before {
+        font-size: 20px;
+        color: variables.$primary-color;
+        transition: all 0.3s ease;
+      }
+    }
+  }
+  .category-card__content {
+    .category-card__title {
+      font-family: fonts.$BoldFont;
+      font-size: 18px;
+      color: variables.$text-primary;
+      margin-bottom: 4px;
+    }
+    .category-card__count {
+      font-family: fonts.$RegularFont;
+      font-size: 14px;
+      color: variables.$text-secondary;
+    }
+  }
+}

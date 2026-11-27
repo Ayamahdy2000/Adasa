@@ -1,0 +1,65 @@
+@use "../../styles/abstract/fonts" as fonts;
+@use "../../styles/abstract/variables" as variables;
+
+.pagination-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 0;
+
+  .pagination {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-direction: row-reverse;
+
+    .pagination__btn {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid variables.$border-color;
+      border-radius: 12px;
+      background: variables.$card-bg;
+      color: variables.$text-secondary;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      &:hover:not(:disabled):not(.pagination__btn--active) {
+        border: 1px solid variables.$primary-color;
+      }
+      i {
+        &::before {
+          color: variables.$text-primary;
+        }
+      }
+
+      &.pagination__btn--active {
+        background: linear-gradient(
+          to right,
+          oklch(0.705 0.213 47.604) 0%,
+          oklch(0.646 0.222 41.116) 100%
+        );
+        border-color: variables.$primary-color;
+        color: #fff;
+      }
+
+      &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+    }
+
+    &.pagination__arrow {
+      font-size: 18px;
+    }
+  }
+
+  .pagination__info {
+    font-size: 12px;
+    color: variables.$text-secondary;
+    font-family: fonts.$RegularFont;
+  }
+}

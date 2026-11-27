@@ -1,0 +1,127 @@
+@use "../../styles/abstract/fonts" as fonts;
+@use "../../styles/abstract/variables" as variables;
+
+.footer {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  background: variables.$nav-bg;
+  color: variables.$text-secondary;
+  border-top: 1px solid variables.$border-color;
+  font-family: fonts.$RegularFont;
+  font-size: 14px;
+
+  .footer__logo {
+    color: variables.$text-primary;
+    font-size: 20px;
+    font-family: fonts.$BoldFont;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    .footer__logo-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(
+        to right bottom,
+        oklch(0.705 0.213 47.604) 0%,
+        oklch(0.646 0.222 41.116) 100%
+      );
+      box-shadow: rgba(249, 115, 22, 0.3) 0px 4px 20px 0px;
+      font-size: 20px;
+    }
+  }
+
+  .footer__brand > p {
+    margin: 24px 0;
+    font-size: 14px;
+  }
+  .footer__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    a {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      background: variables.$card-bg;
+      border: 1px solid variables.$border-color;
+      border-radius: 12px;
+      font-size: 19px;
+      transition: all 0.3s ease-out;
+
+      &:hover {
+        transform: scale(1.1);
+        background: linear-gradient(
+          to right bottom,
+          oklch(0.705 0.213 47.604) 0%,
+          oklch(0.646 0.222 41.116) 100%
+        );
+        i {
+          &::before {
+            color: variables.$text-primary;
+          }
+        }
+      }
+    }
+  }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 24px;
+    color: variables.$text-primary;
+    font-size: 18px;
+    font-weight: 700;
+    &::before {
+      content: "";
+      width: 32px;
+      height: 2px;
+      flex-shrink: 0;
+      background: linear-gradient(
+        to right,
+        oklch(0.705 0.213 47.604) 0%,
+        oklch(0.795 0.184 86.047) 100%
+      );
+    }
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    a {
+      margin-top: 12px;
+      position: relative;
+      transition: all 0.3s ease-out;
+      &:hover {
+        padding-right: 20px;
+        color: variables.$primary-color;
+        &::before {
+          content: "\e90d";
+          font-family: "icomoon";
+          position: absolute;
+          right: 0;
+        }
+      }
+    }
+  }
+  .footer__newsletter {
+    p {
+      margin: 0 0 18px;
+    }
+  }
+  .footer__copyright{
+    border-top: 1px solid variables.$border-color;
+    i{
+      &::before{
+        color: variables.$primary-color;
+      }
+    }
+  }
+}

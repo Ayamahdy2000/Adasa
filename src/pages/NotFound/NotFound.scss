@@ -1,0 +1,94 @@
+@use "../../styles/abstract/fonts" as fonts;
+@use "../../styles/abstract/variables" as variables;
+.not-found {
+  .not-found__title {
+    font-size: 180px;
+    font-family: fonts.$BoldFont;
+
+    background: linear-gradient(
+      to right,
+      oklch(0.705 0.213 47.604) 0%,
+      oklch(0.795 0.184 86.047) 50%,
+      oklch(0.705 0.213 47.604) 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .not-found__icon {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba($color: variables.$primary-color, $alpha: 0.1);
+    border: 1px solid variables.$primary-color;
+
+    margin-bottom: 30px;
+    position: relative;
+    i {
+      &::before {
+        font-size: 52px;
+      }
+    }
+
+    .not-found__decoration {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: variables.$primary-color;
+      border-radius: 7px;
+      top: -12px;
+      right: -8px;
+      transform: rotate(12deg);
+    }
+    .not-found__dots {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: variables.$secondary-color;
+      border-radius: 50%;
+      bottom: -12px;
+      left: -8px;
+    }
+  }
+
+  h2 {
+    color: variables.$text-primary;
+    font-size: 18px;
+    font-family: fonts.$RegularFont;
+    margin-bottom: 16px;
+  }
+
+  p {
+    color: variables.$text-secondary;
+    font-size: 18px;
+    font-family: fonts.$RegularFont;
+  }
+}
+
+@media (max-width: 576px) {
+  .not-found {
+    .not-found__title {
+      font-size: 140px;
+    }
+
+    .not-found__icon {
+      width: 90px;
+      height: 90px;
+      font-size: 34px;
+    }
+
+    h2 {
+      font-size: 22px;
+    }
+
+    p {
+      font-size: 15px;
+    }
+
+ 
+  }
+}
