@@ -65,7 +65,7 @@ function BlogCard({ blog, showFeatured = false, showColCard = false }) {
           </div>
           <button
             className={`generic-btn generic-btn--transparent ${showColCard ? "blog-card__category rounded-full w-8 h-8 " : ""}`}
-            href={`/blog/${blog.id}`}
+           
           >
             {!showColCard ? (
               <>

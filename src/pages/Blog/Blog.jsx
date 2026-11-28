@@ -7,6 +7,7 @@ import BlogCard from "../../components/BlogCard/BlogCard.jsx";
 import Pagination from "../../components/Pagination/Pagination";
 import SearchInput from "../../components/SearchInput/SearchInput.jsx";
 import NoData from "../../components/NoData/NoData.jsx";
+import Loader from "../../components/Loader/Loader.jsx";
 function Blog() {
   const categoryName = useParams();
   const [blogs, setBlogs] = useState([]);
@@ -72,66 +73,70 @@ function Blog() {
         }
         subtitle={"اكتشف الدروس والرؤى وأفضل الممارسات للتطوير الحديث"}
       ></PageHero>
-      <section className=" generic-dark-bg ">
-        <div className="generic__header">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <div className="flex justify-between items-center">
-              <SearchInput value={query} onChange={setQuery} />
-              <CategoriesTab categories={categories} />
+      {categories.length > 0 && paginatedBlogs.length > 0 ? (
+        <section className=" generic-dark-bg ">
+          <div className="generic__header">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+              <div className="flex justify-between items-center">
+                <SearchInput value={query} onChange={setQuery} />
+                <CategoriesTab categories={categories} />
+              </div>
             </div>
           </div>
-        </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="flex justify-between items-center mb-8">
-            <p className="text-info">
-              عرض <span>{filteredBlogs.length} </span> مقالات
-            </p>
-            <div className="view">
-              <button className="view__btn" onClick={() => setView("grid")}>
-                <i
-                  className={`icon-grid ${view == "grid" ? "active" : ""}`}
-                ></i>
-              </button>
-              <button className="view__btn" onClick={() => setView("list")}>
-                <i
-                  className={`icon-bars ${view == "list" ? "active" : ""}`}
-                ></i>
-              </button>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div className="flex justify-between items-center mb-8">
+              <p className="text-info">
+                عرض <span>{filteredBlogs.length} </span> مقالات
+              </p>
+              <div className="view">
+                <button className="view__btn" onClick={() => setView("grid")}>
+                  <i
+                    className={`icon-grid ${view == "grid" ? "active" : ""}`}
+                  ></i>
+                </button>
+                <button className="view__btn" onClick={() => setView("list")}>
+                  <i
+                    className={`icon-bars ${view == "list" ? "active" : ""}`}
+                  ></i>
+                </button>
+              </div>
             </div>
-          </div>
 
-          {paginatedBlogs.length > 0 ? (
-            <div
-              className={
-                view === "grid"
-                  ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
-                  : "space-y-6"
-              }
-            >
-              {paginatedBlogs.map((blog) => (
-                <BlogCard
-                  key={blog.id}
-                  blog={blog}
-                  showColCard={view === "grid"}
-                />
-              ))}
-            </div>
-          ) : (
-            <NoData
-              title="لا توجد مقالات"
-              description="حاول تعديل البحث أو الفلتر للعثور على ما تبحث عنه"
-              onClickBtn={handleResetFilters}
-              icon="reset"
-              textBtn="إعادة تعيين الفلاتر"
+            {paginatedBlogs.length > 0 ? (
+              <div
+                className={
+                  view === "grid"
+                    ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
+                    : "space-y-6"
+                }
+              >
+                {paginatedBlogs.map((blog) => (
+                  <BlogCard
+                    key={blog.id}
+                    blog={blog}
+                    showColCard={view === "grid"}
+                  />
+                ))}
+              </div>
+            ) : (
+              <NoData
+                title="لا توجد مقالات"
+                description="حاول تعديل البحث أو الفلتر للعثور على ما تبحث عنه"
+                onClickBtn={handleResetFilters}
+                icon="reset"
+                textBtn="إعادة تعيين الفلاتر"
+              />
+            )}
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
             />
-          )}
-          <Pagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            onPageChange={setCurrentPage}
-          />
-        </div>
-      </section>
+          </div>
+        </section>
+      ) : (
+        <Loader />
+      )}
     </>
   );
 }
