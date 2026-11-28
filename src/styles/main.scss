@@ -33,6 +33,9 @@ body {
     background: transparent;
     color: variables.$primary-color;
     font-family: fonts.$BoldFont;
+    .p-0{
+      padding: 0 !important;
+    }
 
     i {
       &::before {
