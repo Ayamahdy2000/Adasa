@@ -13,7 +13,7 @@ import NotFound from "./pages/NotFound/NotFound";
 import Details from "./pages/Blog/Details";
 const router = createBrowserRouter([
   {
-    path: "",
+    path: "/",
     element: <MainLayout />,
     children: [
       {
