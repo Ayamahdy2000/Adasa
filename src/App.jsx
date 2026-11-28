@@ -32,7 +32,7 @@ const router = createBrowserRouter([
         path: "blog/:categoryName",
         element: <Blog />,
       },
-       {
+      {
         path: "blog/details/:id",
         element: <Details />,
       },
@@ -45,6 +45,9 @@ const router = createBrowserRouter([
         element: <NotFound />,
       },
     ],
+  },
+  {
+    basename: "/Adasa",
   },
 ]);
 
