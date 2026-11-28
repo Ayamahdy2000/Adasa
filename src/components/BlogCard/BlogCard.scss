@@ -1,5 +1,6 @@
 @use "../../styles/abstract/fonts" as fonts;
 @use "../../styles/abstract/variables" as variables;
+
 .blog-card {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -11,21 +12,21 @@
 
   &:hover {
     border-color: rgba($color: variables.$primary-color, $alpha: 0.3);
-    .blog-card__image {
-      img {
-        transform: scale(1.1);
-      }
+
+    .blog-card__image img {
+      transform: scale(1.1);
     }
-    .blog-card__content {
-      .blog-card__title {
-        color: variables.$primary-color;
-      }
+
+    .blog-card__content .blog-card__title {
+      color: variables.$primary-color;
     }
   }
-  .blog-card__image {
+
+  &__image {
     height: 400px;
     overflow: hidden;
     position: relative;
+
     img {
       width: 100%;
       height: 100%;
@@ -34,155 +35,170 @@
       transition: transform 0.7s ease-out;
       transform: scale(1);
     }
-    .blog-card__badge {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      background: linear-gradient(
-        to right,
-        oklch(0.705 0.213 47.604) 0%,
-        oklch(0.795 0.184 86.047) 100%
-      );
-      border-radius: 50px;
-      color: variables.$text-primary;
-      padding: 6px 12px;
-      font-family: fonts.$MediumFont;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+  }
 
-      i {
-        &::before {
-          font-size: 14px;
-        }
-      }
+  &__badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: linear-gradient(
+      to right,
+      oklch(0.705 0.213 47.604) 0%,
+      oklch(0.795 0.184 86.047) 100%
+    );
+    border-radius: 50px;
+    color: variables.$text-primary;
+    padding: 6px 12px;
+    font-family: fonts.$MediumFont;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    i::before {
+      font-size: 14px;
+    }
+
+    &--category {
+      background: rgba($color: variables.$nav-bg, $alpha: 0.8);
+      backdrop-filter: blur(8px);
     }
   }
-  .blog-card__content {
+
+  &__content {
     padding: 40px;
     display: flex;
     flex-direction: column;
-    .blog-card__category {
-      padding: 4px 12px;
-      border-radius: 50px;
-      background: rgba($color: variables.$primary-color, $alpha: 0.1);
-      border: 1px solid rgba($color: variables.$primary-color, $alpha: 0.3);
+  }
+
+  &__category {
+    padding: 4px 12px;
+    border-radius: 50px;
+    background: rgba($color: variables.$primary-color, $alpha: 0.1);
+    border: 1px solid rgba($color: variables.$primary-color, $alpha: 0.3);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    font-family: fonts.$BoldFont;
+    font-size: 12px;
+    color: variables.$primary-color;
+  }
+
+  &__time {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    color: variables.$text-secondary;
+    font-size: 14px;
+    font-family: fonts.$RegularFont;
+
+    &--dot {
       position: relative;
-      display: inline-flex;
-      flex-direction: row;
-      align-items: center;
-      font-family: fonts.$BoldFont;
-      font-size: 12px;
-      color: variables.$primary-color;
-    }
-    .blog-card__time {
-      display: flex;
-      gap: 4px;
-      align-items: center;
-      color: variables.$text-secondary;
-      font-size: 14px;
-      font-family: fonts.$RegularFont;
-    }
-    .blog-card__title {
-      font-size: 30px;
-      margin-bottom: 16px;
-      font-family: fonts.$BoldFont;
-      color: variables.$text-primary;
-      transition: all 0.3s ease-out;
-    }
-    .blog-card__excerpt {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 3;
-      overflow: hidden;
-      color: variables.$text-secondary;
-      margin-bottom: 24px;
-      font-size: 16px;
-      font-family: fonts.$RegularFont;
-    }
-    .blog-card__author {
-      display: flex;
-      gap: 12px;
-      .blog-card__author__img {
-        position: relative;
-        height: 48px;
-        width: 48px;
-        &::before {
-          position: absolute;
-          content: "";
-          background-color: variables.$primary-color;
-          border-radius: 50%;
-          width: 16px;
-          height: 16px;
-          bottom: -2px;
-          left: -2px;
-          border: 2px solid #161616;
-        }
-        img {
-          width: 100%;
-          height: 100%;
-          border-radius: 50%;
-          border: 1px solid variables.$border-color;
-        }
-      }
-      .blog-card__author__name {
-        font-size: 14px;
-        font-family: fonts.$MediumFont;
-        color: variables.$text-primary;
-      }
-      .blog-card__date {
-        color: variables.$text-secondary;
-        font-size: 12px;
-        font-family: fonts.$RegularFont;
+      padding-inline-start: 12px;
+
+      &::before {
+        content: "";
+        background-color: variables.$text-secondary;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        position: absolute;
+        right: 0;
       }
     }
   }
-  &.blog-card--col {
-    grid-template-columns: 1fr;
-    .blog-card__image {
-      height: 208px;
-      .blog-card__badge {
-        &.blog-card__badge--category{
-          background:  rgba($color: variables.$nav-bg, $alpha: 0.8);
-          backdrop-filter: blur(8px);
-        }
+
+  &__title {
+    font-size: 30px;
+    margin-bottom: 16px;
+    font-family: fonts.$BoldFont;
+    color: variables.$text-primary;
+    transition: all 0.3s ease-out;
+  }
+
+  &__excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    color: variables.$text-secondary;
+    margin-bottom: 24px;
+    font-size: 16px;
+    font-family: fonts.$RegularFont;
+  }
+
+  &__author {
+    display: flex;
+    gap: 12px;
+
+    &__img {
+      position: relative;
+      height: 48px;
+      width: 48px;
+
+      &::before {
+        position: absolute;
+        content: "";
+        background-color: variables.$primary-color;
+        border-radius: 50%;
+        width: 16px;
+        height: 16px;
+        bottom: -2px;
+        left: -2px;
+        border: 2px solid #161616;
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 1px solid variables.$border-color;
       }
     }
+
+    &__name {
+      font-size: 14px;
+      font-family: fonts.$MediumFont;
+      color: variables.$text-primary;
+    }
+  }
+
+  &__date {
+    color: variables.$text-secondary;
+    font-size: 12px;
+    font-family: fonts.$RegularFont;
+  }
+
+  &.blog-card--col {
+    grid-template-columns: 1fr;
+
+    .blog-card__image {
+      height: 208px;
+    }
+
     .blog-card__content {
       padding: 24px;
-      .blog-card__time--dot {
-        position: relative;
-        padding-inline-start: 12px;
-        &::before {
-          content: "";
-          background-color: variables.$text-secondary;
-          width: 4px;
-          height: 4px;
-          border-radius: 50%;
-          position: absolute;
-          right: 0;
-        }
-      }
-      .blog-card__title {
-        font-size: 20px;
-      }
-      .blog-card__excerpt {
-        font-size: 14px;
-      }
-      .border-top {
-        border-top: 1px solid variables.$border-color;
-        padding-top: 16px;
-      }
-      .blog-card__author {
-        .blog-card__author__img {
-          position: relative;
-          height: 36px;
-          width: 36px;
-          &::before {
-            display: none;
-          }
-        }
+    }
+
+    .blog-card__title {
+      font-size: 20px;
+    }
+
+    .blog-card__excerpt {
+      font-size: 14px;
+    }
+
+    .border-top {
+      border-top: 1px solid variables.$border-color;
+      padding-top: 16px;
+    }
+
+    .blog-card__author__img {
+      height: 36px;
+      width: 36px;
+
+      &::before {
+        display: none;
       }
     }
   }
@@ -192,17 +208,20 @@
   .blog-card {
     grid-template-columns: 1fr;
 
-    .blog-card__image {
+    &__image {
       height: 288px;
     }
-    .blog-card__content {
+
+    &__content {
       padding: 28px;
-      .blog-card__title {
-        font-size: 24px;
-      }
-      .generic-btn--transparent {
-        padding: 0;
-      }
+    }
+
+    &__title {
+      font-size: 24px;
+    }
+
+    .generic-btn--transparent {
+      padding: 0;
     }
   }
 }

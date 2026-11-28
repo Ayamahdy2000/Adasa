@@ -1,36 +1,42 @@
 @use "../../styles/abstract/fonts" as fonts;
 @use "../../styles/abstract/variables" as variables;
+
 .page-hero {
   position: relative;
   overflow: hidden;
 
-  .page-hero__title {
+  &__title {
     font-family: fonts.$BoldFont;
     color: variables.$text-primary;
     font-size: 72px;
+
     span {
       color: variables.$primary-color;
     }
   }
-  .page-hero__subtitle {
+
+  &__subtitle {
     font-family: fonts.$RegularFont;
     color: variables.$text-secondary;
     font-size: 24px;
   }
 }
+
 @media (max-width: 1024px) {
   .page-hero {
-    .page-hero__title {
+    &__title {
       font-size: 60px;
     }
   }
 }
+
 @media (max-width: 768px) {
   .page-hero {
-    .page-hero__title {
+    &__title {
       font-size: 48px;
     }
-    .page-hero__subtitle {
+
+    &__subtitle {
       font-size: 20px;
     }
   }

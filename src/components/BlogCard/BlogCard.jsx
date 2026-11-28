@@ -2,7 +2,10 @@ import { Link } from "react-router-dom";
 import "./BlogCard.scss";
 function BlogCard({ blog, showFeatured = false, showColCard = false }) {
   return (
-    <Link className={`blog-card ${showColCard ? "blog-card--col" : ""}`}>
+    <Link
+      to={`/blog/details/${blog.id}`}
+      className={`blog-card ${showColCard ? "blog-card--col" : ""}`}
+    >
       <div className="blog-card__image">
         <img src={blog.image} alt={blog.title} />
 

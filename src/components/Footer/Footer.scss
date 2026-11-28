@@ -11,14 +11,15 @@
   font-family: fonts.$RegularFont;
   font-size: 14px;
 
-  .footer__logo {
+  &__logo {
     color: variables.$text-primary;
     font-size: 20px;
     font-family: fonts.$BoldFont;
     display: flex;
     align-items: center;
     gap: 12px;
-    .footer__logo-icon {
+
+    &-icon {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -35,14 +36,16 @@
     }
   }
 
-  .footer__brand > p {
+  &__brand > p {
     margin: 24px 0;
     font-size: 14px;
   }
-  .footer__socials {
+
+  &__socials {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+
     a {
       display: grid;
       place-items: center;
@@ -61,14 +64,14 @@
           oklch(0.705 0.213 47.604) 0%,
           oklch(0.646 0.222 41.116) 100%
         );
-        i {
-          &::before {
-            color: variables.$text-primary;
-          }
+
+        i::before {
+          color: variables.$text-primary;
         }
       }
     }
   }
+
   h2 {
     display: flex;
     align-items: center;
@@ -77,6 +80,7 @@
     color: variables.$text-primary;
     font-size: 18px;
     font-weight: 700;
+
     &::before {
       content: "";
       width: 32px;
@@ -89,19 +93,23 @@
       );
     }
   }
+
   ul {
     margin: 0;
     padding: 0;
     list-style: none;
   }
+
   li {
     a {
       margin-top: 12px;
       position: relative;
       transition: all 0.3s ease-out;
+
       &:hover {
         padding-right: 20px;
         color: variables.$primary-color;
+
         &::before {
           content: "\e90d";
           font-family: "icomoon";
@@ -111,17 +119,18 @@
       }
     }
   }
-  .footer__newsletter {
+
+  &__newsletter {
     p {
       margin: 0 0 18px;
     }
   }
-  .footer__copyright{
+
+  &__copyright {
     border-top: 1px solid variables.$border-color;
-    i{
-      &::before{
-        color: variables.$primary-color;
-      }
+
+    i::before {
+      color: variables.$primary-color;
     }
   }
 }

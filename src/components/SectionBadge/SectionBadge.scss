@@ -1,5 +1,6 @@
 @use "../../styles/abstract/fonts" as fonts;
 @use "../../styles/abstract/variables" as variables;
+
 .badage {
   padding: 8px 12px;
   border-radius: 50px;
@@ -9,12 +10,7 @@
   display: inline-flex;
   flex-direction: row;
   align-items: center;
-  &.badage--header {
-    .badage__text {
-      color: variables.$primary-color;
-      font-family: fonts.$MediumFont;
-    }
-  }
+
   &::before {
     content: "";
     height: 6px;
@@ -23,13 +19,22 @@
     border-radius: 50%;
     animation: 2s infinite pulse;
   }
-  .badage__dot {
+
+  &__text {
+    margin-inline-start: 8px;
+    font-family: fonts.$RegularFont;
+    font-size: 14px;
+    color: variables.$text-secondary;
+  }
+
+  &__dot {
     margin-inline-start: 8px;
     width: 8px;
     height: 8px;
     display: inline-flex;
     position: relative;
-    .badage__dot__animate {
+
+    &__animate {
       background-color: rgba($color: variables.$primary-color, $alpha: 0.75);
       animation: 2s infinite ping;
       width: 100%;
@@ -37,23 +42,23 @@
       border-radius: 50%;
       position: relative;
     }
-    .badage__dot__fill {
+
+    &__fill {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      top: 0;
+      inset: 0;
       border-radius: 50%;
       background-color: variables.$primary-color;
     }
   }
-  .badage__icon {
+
+  &__icon {
     margin-inline-start: 8px;
   }
-  .badage__text {
-    margin-inline-start: 8px;
-    font-family: fonts.$RegularFont;
-    font-size: 14px;
-    color: variables.$text-secondary;
+
+  &--header {
+    .badage__text {
+      color: variables.$primary-color;
+      font-family: fonts.$MediumFont;
+    }
   }
 }
